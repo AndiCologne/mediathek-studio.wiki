@@ -24,6 +24,17 @@ xcodebuild -version
 
 Es sollte etwas wie `Xcode 16.x` oder neuer erscheinen.
 
+> **Fehlermeldung „xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance“?**
+> Dann nutzt der Mac noch die „Command Line Tools“ statt Xcode. Das passiert oft, wenn die Command Line Tools schon vorher installiert waren. Umstellen mit (fragt nach deinem Passwort):
+>
+> ```bash
+> sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+> sudo xcodebuild -license accept
+> sudo xcodebuild -runFirstLaunch
+> ```
+>
+> Danach `xcodebuild -version` erneut prüfen.
+
 ## Schritt 2: Homebrew und ffmpeg installieren
 
 [Homebrew](https://brew.sh/de/) ist ein Paketmanager für den Mac. Damit installierst du ffmpeg, das die App zum Umwandeln der Filme braucht.
@@ -100,6 +111,7 @@ Danach die neue App wieder in den Programme-Ordner ziehen und die alte ersetzen.
 
 | Meldung | Lösung |
 |---|---|
+| `tool 'xcodebuild' requires Xcode, but active developer directory … is a command line tools instance` | `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`, dann `sudo xcodebuild -license accept` (siehe Schritt 1). |
 | `xcrun: error: invalid active developer path` | Xcode ist nicht (fertig) installiert. Schritt 1 wiederholen und Xcode einmal starten. |
 | `zsh: permission denied: ./app_bauen.sh` | `chmod +x *.sh` eingeben und erneut versuchen. |
 | `command not found: brew` | Die „Next steps“ am Ende der Homebrew-Installation ausführen oder ein neues Terminalfenster öffnen. |
